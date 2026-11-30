@@ -51,8 +51,8 @@
     "id": "team-football",
     "name": "Washington Huskies Football",
     "group": "Huskies",
-    "provider": "uw",
-    "code": "football"
+    "provider": "uw-page",
+    "source": "https://gohuskies.com/sports/football/schedule"
   },
   {
     "id": "team-mens-basketball",
@@ -65,43 +65,43 @@
     "id": "team-womens-basketball",
     "name": "Washington Huskies Women’s Basketball",
     "group": "Huskies",
-    "provider": "uw",
-    "code": "womens-basketball"
+    "provider": "uw-page",
+    "source": "https://gohuskies.com/sports/womens-basketball/schedule"
   },
   {
     "id": "team-mens-soccer",
     "name": "Washington Huskies Men’s Soccer",
     "group": "Huskies",
-    "provider": "uw",
-    "code": "mens-soccer"
+    "provider": "uw-page",
+    "source": "https://gohuskies.com/sports/mens-soccer/schedule"
   },
   {
     "id": "team-womens-soccer",
     "name": "Washington Huskies Women’s Soccer",
     "group": "Huskies",
-    "provider": "uw",
-    "code": "womens-soccer"
+    "provider": "uw-page",
+    "source": "https://gohuskies.com/sports/womens-soccer/schedule"
   },
   {
     "id": "team-volleyball",
     "name": "Washington Huskies Volleyball",
     "group": "Huskies",
-    "provider": "uw",
-    "code": "womens-volleyball"
+    "provider": "uw-page",
+    "source": "https://gohuskies.com/sports/womens-volleyball/schedule"
   },
   {
     "id": "team-baseball",
     "name": "Washington Huskies Baseball",
     "group": "Huskies",
-    "provider": "uw",
-    "code": "baseball"
+    "provider": "uw-page",
+    "source": "https://gohuskies.com/sports/baseball/schedule"
   },
   {
     "id": "team-softball",
     "name": "Washington Huskies Softball",
     "group": "Huskies",
-    "provider": "uw",
-    "code": "softball"
+    "provider": "uw-page",
+    "source": "https://gohuskies.com/sports/softball/schedule"
   },
   {
     "id": "team-usmnt",
