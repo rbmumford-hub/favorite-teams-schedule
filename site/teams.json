@@ -114,7 +114,7 @@
     "id": "team-uswnt",
     "name": "USWNT",
     "group": "U.S. Soccer",
-    "provider": "soccer/fifa.friendly.w",
-    "code": "2765"
+    "provider": "ussoccer",
+    "source": "https://www.ussoccer.com/schedule-tickets/uswnt"
   }
 ]
