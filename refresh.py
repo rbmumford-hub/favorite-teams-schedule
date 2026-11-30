@@ -62,6 +62,35 @@ def espn(team, today):
                        ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_CANCELLED") else "")
 
 
+def ussoccer(team):
+    # Next.js embeds the schedule card data in JSON-encoded page scripts.
+    page = fetch(team["source"])
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page)
+    payload = "".join(json.loads(chunk) for chunk in chunks)
+    decoder = json.JSONDecoder()
+    found_schedule = False
+    for marker in re.finditer(r'"matches":\s*(?=\[)', payload):
+        matches, _ = decoder.raw_decode(payload, marker.end())
+        if matches and not all(isinstance(match, dict) and "matchId" in match for match in matches):
+            continue
+        found_schedule = True
+        for match in matches:
+            stamp = match.get("date")
+            if not stamp:
+                continue
+            day = date.fromisoformat(stamp[:10])
+            start = None
+            if match.get("time") and "T" in stamp:
+                start = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                day = start.astimezone(PACIFIC).date()
+            venue = match.get("venue") or {}
+            yield game(day, start, match.get("description") or "Opponent TBD",
+                       venue.get("longName") or venue.get("shortName") or "",
+                       venue.get("location") or "", "Canceled" if match.get("cancelled") else "")
+    if not found_schedule:
+        raise ValueError("Match data was not found on the U.S. Soccer schedule page")
+
+
 def ics_events(text):
     if "BEGIN:VCALENDAR" not in text:
         raise ValueError("Expected an iCalendar response")
@@ -188,6 +217,8 @@ def snapshot(teams, today, demo):
                 games = [sample]
             elif provider == "uw":
                 games = huskies(team)
+            elif provider == "ussoccer":
+                games = ussoccer(team)
             elif provider == "torrent":
                 games = torrent(today)
             else:
