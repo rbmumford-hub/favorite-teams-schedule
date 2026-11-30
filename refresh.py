@@ -141,6 +141,46 @@ def huskies(team):
         yield game(day, start, matchup, value("LOCATION"), status=status)
 
 
+def huskies_schedule_page(team):
+    page = fetch(team["source"])
+    script = re.search(r'<script\b[^>]*\bid="__NUXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    if not script:
+        raise ValueError("Schedule data was not found on the official Huskies page")
+    payload = json.loads(script[1])
+
+    def field(record, key):
+        reference = record.get(key, -1)
+        return payload[reference] if isinstance(reference, int) and 0 <= reference < len(payload) else None
+
+    schedule = next((item for item in payload if isinstance(item, dict)
+                     and {"games", "season", "sport", "school_name"} <= item.keys()), None)
+    if schedule is None or not isinstance(field(schedule, "games"), list):
+        raise ValueError("The official Huskies schedule format could not be recognized")
+
+    for reference in field(schedule, "games"):
+        event = payload[reference]
+        state = field(event, "game_state_display")
+        stamp = field(event, "date")
+        if not stamp or state in {"GAMECOMPLETE", "INPROGRESS"}:
+            continue
+        day = date.fromisoformat(stamp[:10])
+        start = None
+        time = field(event, "time")
+        if not field(event, "tbd") and time and not re.search(r"\b(TBD|TBA)\b", time, re.I):
+            start = datetime.fromisoformat(stamp)
+            if start.tzinfo is None:
+                start = start.replace(tzinfo=PACIFIC)
+            day = start.astimezone(PACIFIC).date()
+        opponent = field(event, "opponent") or {}
+        name = field(opponent, "title") or field(event, "event_name") or "Opponent TBD"
+        at_vs = "at" if field(event, "location_indicator") == "A" else "vs"
+        facility = field(event, "facility") or {}
+        status = {"CANCELED": "Canceled", "CANCELLED": "Canceled",
+                  "POSTPONED": "Postponed"}.get(state, "")
+        yield game(day, start, f"Washington {at_vs} {name}", field(facility, "title") or "",
+                   field(event, "location") or "", status)
+
+
 class ScheduleText(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -217,6 +257,8 @@ def snapshot(teams, today, demo):
                 games = [sample]
             elif provider == "uw":
                 games = huskies(team)
+            elif provider == "uw-page":
+                games = huskies_schedule_page(team)
             elif provider == "ussoccer":
                 games = ussoccer(team)
             elif provider == "torrent":

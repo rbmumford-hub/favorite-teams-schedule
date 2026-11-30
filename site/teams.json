@@ -58,8 +58,8 @@
     "id": "team-mens-basketball",
     "name": "Washington Huskies Men’s Basketball",
     "group": "Huskies",
-    "provider": "uw",
-    "code": "mens-basketball"
+    "provider": "uw-page",
+    "source": "https://gohuskies.com/sports/mens-basketball/schedule"
   },
   {
     "id": "team-womens-basketball",
