@@ -107,8 +107,9 @@
     "id": "team-usmnt",
     "name": "USMNT",
     "group": "U.S. Soccer",
-    "provider": "soccer/fifa.friendly",
-    "code": "660"
+    "provider": "soccer/all",
+    "code": "660",
+    "source": "https://www.espn.com/soccer/team/_/id/660/united-states"
   },
   {
     "id": "team-uswnt",

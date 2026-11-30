@@ -165,6 +165,8 @@ def torrent(today):
 
 
 def source(team):
+    if "source" in team:
+        return team["source"]
     if team["provider"] == "uw":
         return f"{HUSKIES}/sports/{team['code']}/schedule"
     if team["provider"] == "torrent":
